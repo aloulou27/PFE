@@ -1,0 +1,46 @@
+<section class="container pt-5">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <aside class="col-lg-3 col-md-4 border-end pb-5 mt-n5">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Abonnement details -->
+    <div class="col-md-8 offset-lg-1 pb-5 mb-lg-4 pt-md-5 mt-n3 mt-md-0">
+      <div class="ps-md-3 ps-lg-0 mt-md-2 pt-md-4 pb-md-2">
+        <h2 class="h2 mb-4">Détails de votre abonnement</h2>
+
+        <ng-container *ngIf="abonnement; else noAbonnement">
+          <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Type :</strong> {{ abonnement.typeAbonnement }}</li>
+            <li class="list-group-item"><strong>Date de début :</strong> {{ abonnement.dateDebut }}</li>
+            <li class="list-group-item"><strong>Date de fin :</strong> {{ abonnement.dateFin }}</li>
+            <li class="list-group-item"><strong>Offre :</strong> {{ abonnement.offre?.nomOffre }}</li>
+            <li class="list-group-item"><strong>Prix :</strong> {{ abonnement.offre?.prix }} €</li>
+            <li class="list-group-item"><strong>Durée :</strong> {{ abonnement.offre?.duree }} jours</li>
+
+          </ul>
+
+          <label for="choixOffre" class="form-label">Choisissez une offre :</label>
+          <select id="choixOffre" class="form-select mb-3" [(ngModel)]="selectedOffreId">
+            <option [ngValue]="null" disabled selected>-- Sélectionnez une offre --</option>
+            <option *ngFor="let offre of offresDisponibles" [value]="offre.id">
+              {{ offre.nom }} - {{ offre.prix }} € / {{ offre.duree }} jours
+            </option>
+          </select>
+
+
+          <button class="btn btn-success" (click)="renouvelerOuSouscrireAbonnement()">Valider l’abonnement</button>
+        </ng-container>
+
+        <ng-template #noAbonnement>
+          <div class="alert alert-warning mt-3">
+            {{ error || 'Aucun abonnement trouvé.' }}
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+  </div>
+</section>

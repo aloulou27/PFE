@@ -1,0 +1,158 @@
+<!-- Forgot Password Modal -->
+<div
+  class="modal fade"
+  id="forgotPasswordModal"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Mot de passe oublié</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="resetPassword()" #forgotPasswordForm="ngForm">
+          <div class="mb-3">
+            <label for="resetEmail" class="form-label">Email address</label>
+            <input
+              type="email"
+              id="resetEmail"
+              class="form-control"
+              [(ngModel)]="resetEmail"
+              name="resetEmail"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            Envoyer le lien de réinitialisation          </button>
+        </form>
+        <div *ngIf="resetMessage" class="alert alert-success mt-3">
+          {{ resetMessage }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="page-wrapper">
+  <!-- Page content -->
+  <section class="position-relative h-100 pt-5 pb-4">
+    <!-- Sign in form -->
+    <div
+      class="container d-flex flex-wrap justify-content-center justify-content-xl-start h-100 pt-5"
+    >
+      <div
+        class="w-100 align-self-end pt-1 pt-md-4 pb-4"
+        style="max-width: 526px"
+      >
+        <h1 class="text-center text-xl-start">Bienvenue</h1>
+        <p class="text-center text-xl-start pb-3 mb-3">
+          Vous n'avez pas encore de compte ?
+          <a routerLink="/signup">Inscrivez-vous ici.</a>
+        </p>
+        <form (ngSubmit)="login()" #loginForm="ngForm" class="needs-validation mb-2" novalidate>
+          <div class="position-relative mb-4">
+            <label for="email" class="form-label fs-base">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="form-control form-control-lg"
+              [(ngModel)]="email"
+              name="email"
+              required
+              email
+            />
+            <div class="invalid-feedback position-absolute start-0 top-100">
+              Please enter a valid email address!
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label fs-base">Password</label>
+            <div class="password-toggle">
+              <input
+                type="password"
+                id="password"
+                class="form-control form-control-lg"
+                [(ngModel)]="password"
+                name="password"
+                required
+              />
+              <label class="password-toggle-btn" aria-label="Show/hide password">
+                <span class="password-toggle-indicator"></span>
+              </label>
+              <div class="invalid-feedback position-absolute start-0 top-100">
+                Please enter your password!
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4 text-danger" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </div>
+
+          <button type="submit" class="btn btn-primary shadow-primary btn-lg w-100">
+            Se connecter
+          </button>
+        </form>
+
+        <button
+          type="button"
+          class="btn btn-link btn-lg w-100"
+          data-bs-toggle="modal"
+          data-bs-target="#forgotPasswordModal"
+        >
+          Mot de passe oublié ?
+        </button>
+        <hr class="my-4" />
+        <h6 class="text-center mb-4">
+          Ou connectez-vous avec votre réseau social
+        </h6>
+        <div class="row row-cols-1 row-cols-sm-2">
+          <div class="col mb-3">
+            <a
+              href="#"
+              class="btn btn-icon btn-secondary btn-google btn-lg w-100"
+            >
+              <i class="bx bxl-google fs-xl me-2"></i>
+              Google
+            </a>
+          </div>
+          <div class="col mb-3">
+            <a
+              href="#"
+              class="btn btn-icon btn-secondary btn-facebook btn-lg w-100"
+            >
+              <i class="bx bxl-facebook fs-xl me-2"></i>
+              Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="w-100 align-self-end">
+        <p class="nav d-block fs-xs text-center text-xl-start pb-2 mb-0">
+          &copy; All rights reserved. Made by
+          <a
+            class="nav-link d-inline-block p-0"
+            href="https://createx.studio/"
+            target="_blank"
+            rel="noopener"
+            >Createx Studio</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- Background -->
+    <div
+      class="position-absolute top-0 end-0 w-50 h-100 bg-position-center bg-repeat-0 bg-size-cover d-none d-xl-block"
+      style="background-image: url(assets/img/account/signin-bg.jpg)"
+    ></div>
+  </section>
+</main>

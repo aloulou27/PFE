@@ -1,0 +1,331 @@
+<section class="container pt-5">
+  <div class="row">
+    <aside class="col-lg-3 col-md-4 border-end pb-5 mt-n5">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <div class="col-md-8 offset-lg-1 pb-5 mb-lg-2 pt-md-5 mt-n3 mt-md-0">
+      <div class="ps-md-3 ps-lg-0 mt-md-2 pt-md-4 pb-md-2">
+        <!-- 🔍 Filtres -->
+        <div class="card p-3 shadow-sm mb-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Nom de l'équipe"
+                [(ngModel)]="filters.equipe"
+                (input)="applyFilters()"
+              />
+            </div>
+            <div class="col-md-3">
+              <select
+                class="form-select"
+                [(ngModel)]="filters.statut"
+                (change)="applyFilters()"
+              >
+                <option value="">Tous les statuts</option>
+                <option value="EN_COURS">En cours</option>
+                <option value="TERMINE">Terminé</option>
+                <option value="A_VENIR">À venir</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <input
+                type="date"
+                class="form-control"
+                [(ngModel)]="filters.date"
+                (change)="applyFilters()"
+              />
+            </div>
+            <div class="col-md-2 d-grid">
+              <button
+                class="btn btn-outline-secondary"
+                (click)="resetFilters()"
+              >
+                Réinitialiser
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🔘 Header + Vue switch -->
+        <div
+          class="d-sm-flex align-items-center justify-content-between pt-xl-1 mb-4"
+        >
+          <h1 class="h2 mb-sm-0">Matchs</h1>
+          <div class="d-flex align-items-center gap-2">
+            <button
+              class="btn btn-outline-primary btn-sm"
+              (click)="setView('grid')"
+            >
+              <i class="bx bx-grid-alt"></i>
+            </button>
+            <button
+              class="btn btn-outline-primary btn-sm"
+              (click)="setView('list')"
+            >
+              <i class="bx bx-list-ul"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ✅ Vue Grille -->
+        <div
+          *ngIf="viewMode === 'grid'"
+          class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4"
+        >
+          <div class="col" *ngFor="let match of filteredMatchs">
+            <div class="card h-100 shadow border-0">
+              <!-- Logos -->
+              <div
+                class="d-flex justify-content-center align-items-center gap-4 p-3 bg-body-secondary border-bottom"
+              >
+                <div class="text-center">
+                  <img
+                    [src]="getFullLogoUrl(match.equipeLocale?.logoUrl)"
+                    (error)="onImageError($event)"
+                    alt="Logo Local"
+                    class="rounded-circle border"
+                    style="height: 55px; width: 55px; object-fit: cover"
+                  />
+                  <div
+                    class="fw-medium mt-1 text-truncate"
+                    style="max-width: 90px"
+                  >
+                    {{ match.equipeLocale?.nom }}
+                  </div>
+                </div>
+                <div class="fs-5 fw-bold text-muted">VS</div>
+                <div class="text-center">
+                  <img
+                    [src]="getFullLogoUrl(match.equipeVisiteur?.logoUrl)"
+                    (error)="onImageError($event)"
+                    alt="Logo Visiteur"
+                    class="rounded-circle border"
+                    style="height: 55px; width: 55px; object-fit: cover"
+                  />
+                  <div
+                    class="fw-medium mt-1 text-truncate"
+                    style="max-width: 90px"
+                  >
+                    {{ match.equipeVisiteur?.nom }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corps -->
+              <div class="card-body d-flex flex-column px-4">
+                <p class="fs-sm text-muted mb-1">
+                  <i class="bx bx-calendar-event me-1"></i>
+                  {{ match.dateMatch | date : "dd MMM yyyy" }}
+                </p>
+                <p class="mb-2">
+                  <strong>Lieu :</strong>
+                  {{ match.matchLocation || "Non défini" }}
+                </p>
+                <p class="mb-3">
+                  <strong>Statut :</strong>
+                  <span
+                    class="badge bg-light text-dark border border-secondary ms-1"
+                  >
+                    {{ getEtatMatch(match) }}
+                  </span>
+                </p>
+                <div class="mt-auto d-flex justify-content-between">
+                  <button
+                    class="btn btn-sm btn-outline-primary w-100 me-2"
+                    [routerLink]="['/stream', match.id]"
+                    [disabled]="getEtatMatch(match) === 'A_VENIR'"
+                  >
+                    <i class="bx bx-play-circle me-1"></i> Regarder
+                  </button>
+
+                  <button class="btn btn-sm btn-outline-danger w-100">
+                    <i class="bx bx-trash me-1"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ Vue Liste -->
+        <div *ngIf="viewMode === 'list'" class="row row-cols-1 g-4">
+          <div class="col" *ngFor="let match of filteredMatchs">
+            <div class="card border-0 shadow-sm card-hover-primary h-100">
+              <div class="card-body pb-0">
+                <div
+                  class="d-flex align-items-center justify-content-between mb-3"
+                >
+                  <span class="badge fs-sm bg-secondary text-white">
+                    {{ getEtatMatch(match) }}
+                  </span>
+                  <span class="fs-sm text-muted">
+                    {{ match.dateMatch | date : "dd MMM yyyy" }}
+                  </span>
+                </div>
+                <h3 class="h5 mb-2 fw-semibold">
+                  {{ match.equipeLocale?.nom }}
+                  <span class="text-muted">vs</span>
+                  {{ match.equipeVisiteur?.nom }}
+                </h3>
+                <p class="mb-3 text-muted">
+                  <i class="bx bx-map me-1"></i>
+                  {{ match.matchLocation || "Lieu non défini" }}
+                </p>
+              </div>
+              <div
+                class="card-footer d-flex justify-content-end gap-2 border-top-0 pt-0 pb-3 px-4"
+              >
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  [routerLink]="['/stream', match.id]"
+                  [disabled]="getEtatMatch(match) === 'A_VENIR'"
+                >
+                  <i class="bx bx-play-circle me-1"></i> Regarder
+                </button>
+
+                <button class="btn btn-sm btn-outline-danger">
+                  <i class="bx bx-trash me-1"></i> Supprimer
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end mb-3">
+        <button
+          class="btn btn-primary d-flex align-items-center"
+          data-bs-toggle="modal"
+          data-bs-target="#createLiveModal"
+        >
+          <i class="bi bi-plus-circle me-2"></i> Créer un match
+        </button>
+      </div>
+      <div
+      class="modal fade"
+      id="createLiveModal"
+      tabindex="-1"
+      aria-labelledby="createLiveModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title" id="createLiveModalLabel">
+              <i class="bi bi-play-circle me-2 text-primary"></i>Créer un Live
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fermer"
+            ></button>
+          </div>
+          <div class="modal-body pt-0">
+            <form (ngSubmit)="submitMatch()" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="selectedEquipeId" class="form-label fw-medium">
+                    Équipe locale
+                  </label>
+                  <select
+                    class="form-select"
+                    id="selectedEquipeId"
+                    [(ngModel)]="selectedEquipeId"
+                    name="selectedEquipeId"
+                    required
+                  >
+                    <option value="" disabled selected>Sélectionner...</option>
+                    <option *ngFor="let equipe of userEquipes" [value]="equipe.id">
+                      {{ equipe.nom }} - {{ equipe.categorie }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="opponentEquipeId" class="form-label fw-medium">
+                    Équipe visiteur
+                  </label>
+                  <select
+                    class="form-select"
+                    id="opponentEquipeId"
+                    [(ngModel)]="opponentEquipeId"
+                    name="opponentEquipeId"
+                    required
+                  >
+                    <option value="" disabled selected>Sélectionner...</option>
+                    <option *ngFor="let equipe of userEquipes" [value]="equipe.id">
+                      {{ equipe.nom }} - {{ equipe.categorie }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="matchLocation" class="form-label fw-medium">
+                    Lieu du match
+                  </label>
+                  <select
+                    class="form-select"
+                    id="matchLocation"
+                    [(ngModel)]="matchLocation"
+                    name="matchLocation"
+                    required
+                  >
+                    <option value="home">À domicile</option>
+                    <option value="away">À l'extérieur</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="urlStream" class="form-label fw-medium">
+                    URL du Stream
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="urlStream"
+                    [(ngModel)]="urlStream"
+                    name="urlStream"
+                    placeholder="https://exemple.com/stream"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="dateMatch" class="form-label fw-medium">
+                    Date et heure du match
+                  </label>
+                  <input
+                    type="datetime-local"
+                    class="form-control"
+                    id="dateMatch"
+                    [(ngModel)]="dateMatch"
+                    name="dateMatch"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end gap-2 mt-4">
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Annuler
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-check-circle me-1"></i> Lancer le Live
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>

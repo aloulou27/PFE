@@ -1,0 +1,134 @@
+<section class="container py-5">
+  <div class="row">
+    <aside class="col-lg-3 col-md-4 border-end pb-5 mt-n5">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <div class="col-md-8 offset-lg-1 pt-md-5">
+      <form
+        (ngSubmit)="onSubmit()"
+        enctype="multipart/form-data"
+        class="p-4 bg-body rounded-4 shadow-lg border"
+      >
+        <h2 class="h3 mb-4 text-center text-dark">Créer une Équipe</h2>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nom" class="form-label fw-medium"
+              >Nom de l'équipe</label
+            >
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="nom"
+              [(ngModel)]="nom"
+              name="nom"
+              placeholder="Ex: Les Phénix"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label for="categorie" class="form-label fw-medium"
+              >Catégorie</label
+            >
+            <select
+              class="form-select form-select-lg"
+              id="categorie"
+              [(ngModel)]="categorie"
+              name="categorie"
+              required
+            >
+              <option value="" disabled selected>
+                Sélectionner une catégorie
+              </option>
+              <option value="Senior">Senior</option>
+              <option value="Junior">Junior</option>
+              <option value="Cadet A">Cadet A</option>
+              <option value="Cadet B">Cadet B</option>
+              <option value="Minime">Minime</option>
+              <option value="Autre">Autre...</option>
+            </select>
+          </div>
+
+          <!-- Champ de saisie libre si "Autre" est sélectionné -->
+          <div class="col-md-6" *ngIf="categorie === 'Autre'">
+            <label for="categorieAutre" class="form-label fw-medium"
+              >Autre catégorie</label
+            >
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="categorieAutre"
+              [(ngModel)]="categorieAutre"
+              name="categorieAutre"
+              placeholder="Saisir une autre catégorie"
+              required
+              (input)="categorie = categorieAutre"
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label for="dateCreation" class="form-label fw-medium"
+              >Date de création</label
+            >
+            <input
+              type="date"
+              class="form-control form-control-lg"
+              id="dateCreation"
+              [(ngModel)]="dateCreation"
+              name="dateCreation"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label for="logo" class="form-label fw-medium">Logo</label>
+            <input
+              type="file"
+              class="form-control form-control-lg"
+              id="logo"
+              (change)="onFileChange($event, 'logo')"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label for="maillotDomicile" class="form-label fw-medium"
+              >Maillot Domicile</label
+            >
+            <input
+              type="file"
+              class="form-control form-control-lg"
+              id="maillotDomicile"
+              (change)="onFileChange($event, 'maillotDomicile')"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label for="maillotExterieur" class="form-label fw-medium"
+              >Maillot Extérieur</label
+            >
+            <input
+              type="file"
+              class="form-control form-control-lg"
+              id="maillotExterieur"
+              (change)="onFileChange($event, 'maillotExterieur')"
+              required
+            />
+          </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <button
+          type="submit"
+          class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+        >
+          <i class="bi bi-plus-circle me-2"></i> Créer l'équipe
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

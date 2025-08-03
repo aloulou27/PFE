@@ -1,0 +1,364 @@
+<main class="page-wrapper">
+  <!-- Hero video -->
+  <div class="position-relative overflow-hidden d-none d-md-block" style="height: 800px;">
+    <!-- Vidéo en arrière-plan -->
+    <video autoplay muted loop playsinline class="w-100" style="object-fit: cover; height: 100%;">
+      <source src="assets/videos/202749-918944227_medium.mp4" type="video/mp4" />
+      Votre navigateur ne supporte pas la lecture de vidéo.
+    </video>
+
+    <!-- Overlay sombre en dégradé -->
+    <span class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-primary-translucent"></span>
+
+    <!-- Titre centré au milieu de la vidéo -->
+    <div class="position-absolute top-50 start-50 translate-middle text-center px-3" style="color: #FFFFFF;">
+      <h1 class="display-5 pb-md-3">Optimisez les Performances Sportives : Étude de Cas et Solutions Innovantes</h1>
+    </div>
+    <style>
+      .position-absolute h1 {
+        color: #FFFFFF !important; /* Forcer la couleur blanche avec !important */
+      }
+    </style>
+
+
+  </div>
+
+
+  <!-- Breadcrumb -->
+  <nav class="container py-4 mb-lg-2" aria-label="breadcrumb">
+    <ol class="breadcrumb pt-lg-3 mb-0">
+      <li class="breadcrumb-item">
+        <a href="index.html"
+          ><i class="bx bx-home-alt fs-lg me-1"></i>Accueil</a
+        >
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">Tarifs</li>
+    </ol>
+  </nav>
+
+  <!-- Page title -->
+  <h1 class="container pb-4 mt-n1 mt-lg-0">Tarifs</h1>
+
+  <section class="container mt-4 mb-5 pt-2 pb-lg-5">
+    <div class="row gy-4">
+      <div class="col-lg-7 col-md-6">
+        <video autoplay muted loop playsinline class="w-100" style="object-fit: cover; height: 100%;">
+          <source src="assets/videos/10783-226624891_medium.mp4" type="video/mp4" />
+          Votre navigateur ne supporte pas la lecture de vidéo.
+        </video>
+      </div>
+      <div class="col-lg-5 col-md-6">
+        <div class="ms-xl-5 ms-lg-4 ps-xxl-34">
+          <h3 class="h6 mb-2 d-flex align-items-center">
+            <img src="assets/img/logo_couleur_changee.png" alt="Podcast Icon" width="24" height="24" class="me-2 mt-n1">
+            FootBall
+          </h3>
+
+          <h1 class="display-5 pb-md-3">Étude de cas sur l’optimisation des performances
+            sportives</h1>
+          <div class="d-flex align-items-center flex-wrap text-muted mb-lg-5 mb-md-4 mb-3">
+            <div class="fs-xs border-end pe-3 me-3 mb-2">
+              <span class="badge bg-faded-primary text-primary fs-base">Entreprise</span>
+            </div>
+            <div class="fs-sm border-end pe-3 me-3 mb-2">Big data & Analytics</div>
+            <div class="d-flex mb-2">
+
+
+
+            </div>
+          </div>
+          <p class="mb-0 fs-lg">Bigda propose une solution d’optimisation des performances sportives basée sur l’analyse intelligente des données physiologiques et techniques des athlètes. Grâce à des capteurs connectés et une plateforme d’IA, notre solution permet de suivre en temps réel les indicateurs clés de performance, d’identifier les axes d’amélioration et d’adapter les entraînements de façon personnalisée pour maximiser les résultats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- Service -->
+  <section class="container mb-md-3 mb-lg-5 pb-5">
+    <!-- Pricing with monthly / annual price switch -->
+    <div class="price-switch-wrapper">
+      <!-- Price switch -->
+      <div
+        class="form-check form-switch price-switch justify-content-center mt-2 mb-4"
+      >
+        <input
+          type="checkbox"
+          class="form-check-input"
+          id="pricing"
+          [(ngModel)]="isAnnual"
+        />
+        <label class="form-check-label" for="pricing">Mensuel</label>
+        <label class="form-check-label d-flex align-items-start" for="pricing">
+          Annuel
+          <span class="text-danger fs-xs fw-semibold mt-n2 ms-2">-10%</span>
+        </label>
+      </div>
+
+      <div class="table-responsive-lg pt-md-3">
+        <div class="row flex-nowrap pb-4">
+          <!-- PLAN TEST -->
+          <!-- <div class="col">
+            <div
+              class="card h-100 border-0 shadow-sm p-xxl-3"
+              style="min-width: 18rem"
+            >
+              <div class="card-body">
+                <div class="d-flex align-items-center pb-2 pb-md-3 mb-4">
+                  <div class="flex-shrink-0 bg-secondary rounded-3">
+                    <img
+                      src="assets/img/landing/saas-1/pricing/basic.png"
+                      width="84"
+                      alt="Icon"
+                    />
+                  </div>
+                  <div class="ps-4">
+                    <h3 class="fs-lg fw-normal text-body mb-2">Test</h3>
+                    <h4 class="h3 lh-1 mb-0">
+                      <span *ngIf="!isAnnual">6,00 €</span>
+                      <span *ngIf="isAnnual">5,40 €</span>
+                      <span class="text-body fs-sm fw-normal">/ par mois</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="list-unstyled fs-sm pb-md-3 mb-3">
+                  <li class="d-flex mb-2">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i> Accès
+                    limité aux fonctionnalités
+                  </li>
+                  <li class="d-flex mb-2">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i> Support
+                    de base
+                  </li>
+                  <li class="d-flex text-muted mb-2">
+                    <i class="bx bx-x fs-xl me-1"></i> Analyses avancées
+                  </li>
+                  <li class="d-flex text-muted mb-2">
+                    <i class="bx bx-x fs-xl me-1"></i> Stockage cloud étendu
+                  </li>
+                  <li class="d-flex text-muted">
+                    <i class="bx bx-x fs-xl me-1"></i> Intégration d'équipe
+                  </li>
+                </ul>
+              </div>
+              <div class="card-footer border-0 pt-0 pb-4">
+                <a href="#" class="btn btn-outline-primary w-100"
+                  >Essayer gratuitement</a
+                >
+              </div>
+            </div>
+          </div> -->
+
+          <!-- PLAN INDIVIDUEL -->
+          <div class="col">
+            <div
+              class="card h-100 border-0 bg-primary shadow-primary shadow-dark-mode-none p-xxl-3"
+              style="min-width: 18rem"
+            >
+              <div class="card-body">
+                <div class="d-flex align-items-center pb-2 pb-md-3 mb-4">
+                  <div
+                    class="flex-shrink-0 rounded-3"
+                    style="background-color: rgba(255, 255, 255, 0.1)"
+                  >
+                    <img
+                      src="assets/img/landing/saas-1/pricing/standard.png"
+                      width="84"
+                      alt="Icon"
+                    />
+                  </div>
+                  <div class="ps-4">
+                    <h3 class="fs-lg fw-normal text-light opacity-70 mb-2">
+                      Individuel
+                    </h3>
+                    <h4 class="h3 text-light lh-1 mb-0">
+                      <span *ngIf="!isAnnual">120,00 €</span>
+                      <span *ngIf="isAnnual">120,00 €</span>
+                      <span class="fs-sm fw-normal opacity-70">/ par mois</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="list-unstyled fs-sm pb-md-3 mb-3">
+                  <li class="d-flex text-light mb-2">
+                    <i class="bx bx-check fs-xl me-1"></i
+                    ><span class="opacity-70"> Accès aux vidéos</span>
+                  </li>
+                  <li class="d-flex text-light mb-2">
+                    <i class="bx bx-x fs-xl me-1"></i
+                    ><span class="opacity-70"> Téléchargement des matchs </span>
+                  </li>
+                  <li class="d-flex text-light mb-2">
+                    <i class="bx bx-check fs-xl me-1"></i
+                    ><span class="opacity-70"> Statistiques automatiques </span>
+                  </li>
+                  <li class="d-flex text-light mb-2">
+                    <i class="bx bx-x fs-xl me-1"></i
+                    ><span class="opacity-70"> Analyse en temps réel </span>
+                  </li>
+                  <li class="d-flex text-light opacity-50">
+                    <i class="bx bx-x fs-xl me-1"></i> Accès multi-utilisateur
+                  </li>
+                </ul>
+              </div>
+              <div class="card-footer border-0 pt-0 pb-4">
+                <a href="#" class="btn btn-light w-100">Essayer gratuitement</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLAN TEAM -->
+          <div class="col">
+            <div
+              class="card h-100 border-0 shadow-sm p-xxl-3"
+              style="min-width: 18rem"
+            >
+              <div class="card-body">
+                <div class="d-flex align-items-center pb-2 pb-md-3 mb-4">
+                  <div class="flex-shrink-0 bg-secondary rounded-3">
+                    <img
+                      src="assets/img/landing/saas-1/pricing/ultimate.png"
+                      width="84"
+                      alt="Icon"
+                    />
+                  </div>
+                  <div class="ps-4">
+                    <h3 class="fs-lg fw-normal text-body mb-2">Équipe</h3>
+                    <h4 class="h3 lh-1 mb-0">
+                      <span *ngIf="!isAnnual">600,00 €</span>
+                      <span *ngIf="isAnnual">600,00 €</span>
+                      <span class="text-body fs-sm fw-normal">/ par mois</span>
+                    </h4>
+                  </div>
+                </div>
+                <ul class="list-unstyled fs-sm pb-md-3 mb-3">
+                  <li class="d-flex mb-2">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i> Toutes
+                    les fonctionnalités incluses
+                  </li>
+                  <li class="d-flex mb-2">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i> Accès
+                    aux vidéos
+                  </li>
+                  <li class="d-flex mb-2">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i>
+                    Téléchargement des matchs
+                  </li>
+                  <li class="d-flex mb-2">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i>
+                    Statistiques automatiques
+                  </li>
+                  <li class="d-flex mb-2">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i> Analyse
+                    en temps réel
+                  </li>
+                  <li class="d-flex opacity-50">
+                    <i class="bx bx-check fs-xl text-primary me-1"></i> Accès
+                    multi-utilisateur
+                  </li>
+                </ul>
+              </div>
+              <div class="card-footer border-0 pt-0 pb-4">
+                <a
+                  href="#"
+                  class="btn btn-outline-primary w-100"
+                  (click)="subscribeToOffer(2)">
+                  Essayer gratuitement
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing table  -->
+  <section class="container pt-2 pt-lg-0 pb-5 mb-md-4 mb-lg-5">
+    <h2 class="h1 text-center pb-3 pb-lg-4">Comparer les offres</h2>
+
+    <!-- Tab panes -->
+    <!-- Pricing table -->
+    <div class="table-responsive border rounded shadow-sm">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr class="text-center">
+            <th scope="col" class="p-4 border-0 text-start text-nowrap fs-lg">
+              Fonctionnalités
+            </th>
+            <th scope="col" class="w-20 p-4 border-0">
+              <div class="h4 mt-2 mb-1">Test</div>
+              <div class="fw-normal text-muted">Gratuit</div>
+            </th>
+            <th scope="col" class="w-20 p-4 border-0">
+              <div class="h4 mt-2 mb-1">Individuel</div>
+              <div class="fw-normal text-muted">10€ / mois</div>
+            </th>
+            <th scope="col" class="w-20 p-4 border-0">
+              <div class="h4 mt-2 mb-1">Équipe</div>
+              <div class="fw-normal text-muted">25€ / mois</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="text-center">
+            <td class="py-3 px-4 fw-medium border-0 text-start">
+              Accès aux vidéos
+            </td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+          </tr>
+          <tr class="text-center">
+            <td class="py-3 px-4 fw-medium border-0 text-start">
+              Téléchargement des matchs
+            </td>
+            <td><i class="bx bx-x text-danger fs-3"></i></td>
+            <td><i class="bx bx-x text-danger fs-3"></i></td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+          </tr>
+          <tr class="text-center">
+            <td class="py-3 px-4 fw-medium border-0 text-start">
+              Statistiques automatiques
+            </td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+          </tr>
+          <tr class="text-center">
+            <td class="py-3 px-4 fw-medium border-0 text-start">
+              Analyse en temps réel
+            </td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+            <td><i class="bx bx-x text-danger fs-3"></i></td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+          </tr>
+          <tr class="text-center">
+            <td class="py-3 px-4 fw-medium border-0 text-start">
+              Accès multi-utilisateur
+            </td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+            <td><i class="bx bx-x text-danger fs-3"></i></td>
+            <td><i class="bx bx-check text-primary fs-3"></i></td>
+          </tr>
+
+          <tr class="text-center">
+            <td class="py-3 px-4 border-0 text-start"></td>
+            <td class="py-3">
+              <a class="btn btn-outline-primary" (click)="subscribeToOffer(2)">Essayer</a>
+            </td>
+            <td class="py-3">
+              <a class="btn btn-outline-primary" (click)="subscribeToOffer(3)">Souscrire</a>
+            </td>
+            <td class="py-3">
+              <a class="btn btn-primary shadow-primary" (click)="subscribeToOffer(4)">Souscrire</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

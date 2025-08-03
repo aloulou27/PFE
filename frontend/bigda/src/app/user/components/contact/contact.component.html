@@ -1,0 +1,261 @@
+<main class="page-wrapper">
+  <!-- Links + Contact form -->
+  <section class="position-relative bg-secondary pt-5">
+    <div class="container position-relative zindex-2 pt-5">
+      <!-- Breadcrumb -->
+      <nav class="pt-lg-4 pb-3 mb-2 mb-sm-3" aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item">
+            <a href="index.html">
+              <i class="bx bx-home-alt fs-lg me-1"></i
+              >{{ "Accueil" | translate }}
+            </a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            {{ "Contacts" | translate }}
+          </li>
+        </ol>
+      </nav>
+
+      <div class="row">
+        <!-- Contact links -->
+        <div class="col-xl-4 col-lg-5 pb-4 pb-sm-5 mb-2 mb-sm-0">
+          <div class="pe-lg-4 pe-xl-0">
+            <h1 class="pb-3 pb-md-4 mb-lg-5">
+              {{ "Contactez-nous" | translate }}
+            </h1>
+
+            <!-- Envoi de message par email -->
+            <div class="d-flex align-items-start pb-3 mb-sm-1 mb-md-3">
+              <div
+                class="bg-light text-primary rounded-circle flex-shrink-0 fs-3 lh-1 p-3"
+              >
+                <i class="bx bx-envelope"></i>
+              </div>
+              <div class="ps-3 ps-sm-4">
+                <h2 class="h4 pb-1 mb-2">
+                  {{ "Envoyez-nous un e-mail" | translate }}
+                </h2>
+                <p class="mb-2">{{ "Texte email" | translate }}</p>
+                <a
+                  href="mailto:contact@bigda.fr"
+                  class="btn btn-link btn-lg px-0"
+                >
+                  {{ "Laisser un message" | translate }}
+                  <i class="bx bx-right-arrow-alt lead ms-2"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Section Carrières -->
+            <div class="d-flex align-items-start">
+              <div
+                class="bg-light text-primary rounded-circle flex-shrink-0 fs-3 lh-1 p-3"
+              >
+                <i class="bx bx-group"></i>
+              </div>
+              <div class="ps-3 ps-sm-4">
+                <h2 class="h4 pb-1 mb-2">{{ "Carrières" | translate }}</h2>
+                <p class="mb-2">{{ "Texte carrière" | translate }}</p>
+                <div class="btn btn-link btn-lg px-0">
+                  {{ "Envoyer une candidature" | translate }}
+                  <i class="bx bx-right-arrow-alt lead ms-2"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="col-xl-6 col-lg-7 offset-xl-2">
+          <div class="card border-light shadow-lg py-3 p-sm-4 p-md-5">
+            <div
+              class="bg-dark position-absolute top-0 start-0 w-100 h-100 rounded-3 d-none d-dark-mode-block"
+            ></div>
+            <div class="card-body position-relative zindex-2">
+              <h2 class="card-title pb-3 mb-4">
+                {{ "Envoyer un message" | translate }}
+              </h2>
+              <form
+                class="row g-4 needs-validation"
+                novalidate
+                (ngSubmit)="envoyerMessage()"
+              >
+                <div class="col-12">
+                  <label for="nom" class="form-label fs-base">{{
+                    "Nom complet" | translate
+                  }}</label>
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="nom"
+                    [(ngModel)]="formData.nom"
+                    name="nom"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    {{ "Erreur nom" | translate }}
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="email" class="form-label fs-base">{{
+                    "Adresse e-mail" | translate
+                  }}</label>
+                  <input
+                    type="email"
+                    class="form-control form-control-lg"
+                    id="email"
+                    [(ngModel)]="formData.email"
+                    name="email"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    {{ "Erreur email" | translate }}
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="objet" class="form-label fs-base">{{
+                    "Objet" | translate
+                  }}</label>
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="objet"
+                    [(ngModel)]="formData.objet"
+                    name="objet"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    {{ "Erreur objet" | translate }}
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="telephone" class="form-label fs-base">{{
+                    "Téléphone" | translate
+                  }}</label>
+                  <input
+                    type="tel"
+                    class="form-control form-control-lg"
+                    id="telephone"
+                    [(ngModel)]="formData.telephone"
+                    name="telephone"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    {{ "Erreur téléphone" | translate }}
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="message" class="form-label fs-base">{{
+                    "Message" | translate
+                  }}</label>
+                  <textarea
+                    class="form-control form-control-lg"
+                    id="message"
+                    rows="4"
+                    [(ngModel)]="formData.message"
+                    name="message"
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback">
+                    {{ "Erreur message" | translate }}
+                  </div>
+                </div>
+                <div class="col-12 pt-2 pt-sm-3">
+                  <button
+                    type="submit"
+                    class="btn btn-lg btn-primary w-100 w-sm-auto"
+                  >
+                    {{ "Envoyer" | translate }}
+                  </button>
+                </div>
+
+                <div *ngIf="success" class="alert alert-success mt-3">
+                  ✅ {{ "✔ Message envoyé avec succès." | translate }}
+                </div>
+                <div *ngIf="error" class="alert alert-danger mt-3">
+                  {{ "❌ Erreur lors de l'envoi du message." | translate }}
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="position-absolute bottom-0 start-0 w-100 bg-light"
+      style="height: 8rem"
+    ></div>
+  </section>
+
+  <!-- Branches -->
+  <section class="container py-2 py-lg-4 py-xl-5 mb-2 mb-md-3">
+    <div class="row py-5">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div
+          class="d-flex flex-column h-100 shadow-sm rounded-3 overflow-hidden"
+        >
+          <iframe
+            class="d-block h-100"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d41946.64205922868!2d2.2665543999999997!3d48.79218305!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e6760a3d7ea7df%3A0x53c7b8dd1ed1f9db!2s36%20Rue%20Ledru%20Rollin%2C%2092260%20Fontenay-aux-Roses%2C%20France!5e0!3m2!1sfr!2sfr!4v1711900000000"
+            style="border: 0; min-height: 300px"
+            allowfullscreen=""
+            loading="lazy"
+            title="Map"
+          >
+          </iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-5 offset-lg-1">
+        <h2 class="h4 mb-4">{{ "Coordonnées" | translate }}</h2>
+        <ul class="list-unstyled pb-2 pb-lg-0 mb-4 mb-lg-5">
+          <li class="d-flex pb-1 mb-2">
+            <i
+              class="bx bx-map text-primary fs-xl me-2"
+              style="margin-top: 0.125rem"
+            ></i>
+            36 Rue Ledru Rollin, 92260, Fontenay Aux Roses, France
+          </li>
+          <li class="d-flex pb-1 mb-2">
+            <i
+              class="bx bx-phone-call text-primary fs-xl me-2"
+              style="margin-top: 0.125rem"
+            ></i>
+            +33 (0) 1 87 42 41 87
+          </li>
+          <li class="d-flex pb-1 mb-2">
+            <i
+              class="bx bx-phone-call text-primary fs-xl me-2"
+              style="margin-top: 0.125rem"
+            ></i>
+            +33 (0) 6 01 33 84 44
+          </li>
+          <li class="d-flex pb-1 mb-2">
+            <i
+              class="bx bx-envelope text-primary fs-xl me-2"
+              style="margin-top: 0.125rem"
+            ></i>
+            <a
+              href="mailto:contact@bigda.fr"
+              class="text-decoration-none text-body"
+              >contact@bigda.fr</a
+            >
+          </li>
+          <li class="d-flex">
+            <i
+              class="bx bx-time-five text-primary fs-xl me-2"
+              style="margin-top: 0.125rem"
+            ></i>
+            <div>
+              <strong class="text-nav">{{
+                "Lundi - Vendredi" | translate
+              }}</strong
+              >: 9:00 CET - 22:00 CET
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>

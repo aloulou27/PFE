@@ -1,0 +1,113 @@
+<section class="container py-5">
+  <div class="row">
+    <aside class="col-lg-3 col-md-4 border-end pb-5 mt-n5">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <div class="col-md-8 offset-lg-1 pt-md-5">
+      <form
+        (ngSubmit)="submitMatch()"
+        class="p-4 bg-body rounded-4 shadow-lg border"
+      >
+        <h2 class="h3 mb-4 text-center text-dark">Créer un Live</h2>
+
+        <div class="row g-3">
+          <!-- Équipe locale -->
+          <div class="col-md-6">
+            <label for="selectedEquipeId" class="form-label fw-medium">
+              Équipe locale
+            </label>
+            <select
+              class="form-select form-select-lg"
+              id="selectedEquipeId"
+              [(ngModel)]="selectedEquipeId"
+              name="selectedEquipeId"
+              required
+            >
+              <option value="" disabled selected>Sélectionner...</option>
+              <option *ngFor="let equipe of userEquipes" [value]="equipe.id">
+                {{ equipe.nom }} - {{ equipe.categorie }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Équipe visiteur -->
+          <div class="col-md-6">
+            <label for="opponentEquipeId" class="form-label fw-medium">
+              Équipe visiteur
+            </label>
+            <select
+              class="form-select form-select-lg"
+              id="opponentEquipeId"
+              [(ngModel)]="opponentEquipeId"
+              name="opponentEquipeId"
+              required
+            >
+              <option value="" disabled selected>Sélectionner...</option>
+              <option *ngFor="let equipe of userEquipes" [value]="equipe.id">
+                {{ equipe.nom }} - {{ equipe.categorie }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Lieu du match -->
+          <div class="col-md-6">
+            <label for="matchLocation" class="form-label fw-medium">
+              Lieu du match
+            </label>
+            <select
+              class="form-select form-select-lg"
+              id="matchLocation"
+              [(ngModel)]="matchLocation"
+              name="matchLocation"
+              required
+            >
+              <option value="home">À domicile</option>
+              <option value="away">À l'extérieur</option>
+            </select>
+          </div>
+
+          <!-- URL du stream -->
+          <div class="col-md-6">
+            <label for="urlStream" class="form-label fw-medium">
+              URL du Stream
+            </label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="urlStream"
+              [(ngModel)]="urlStream"
+              name="urlStream"
+              placeholder="https://exemple.com/stream"
+              required
+            />
+          </div>
+
+          <!-- Date du match -->
+          <div class="col-md-6">
+            <label for="dateMatch" class="form-label fw-medium">
+              Date et heure du match
+            </label>
+            <input
+              type="datetime-local"
+              class="form-control form-control-lg"
+              id="dateMatch"
+              [(ngModel)]="dateMatch"
+              name="dateMatch"
+              required
+            />
+          </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <button
+          type="submit"
+          class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+        >
+          <i class="bi bi-play-circle me-2"></i> Lancer le Live
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

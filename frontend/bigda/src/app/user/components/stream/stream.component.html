@@ -1,0 +1,64 @@
+<section class="container py-5" *ngIf="match">
+
+  <!-- Bouton retour -->
+  <div class="mb-4">
+    <a class="btn btn-outline-primary" [routerLink]="['/Matchs']">
+      ← Retour
+    </a>
+  </div>
+
+  <!-- ✅ Détails du match (sans logos, hover primary) -->
+<div class="card border-0 shadow-sm card-hover card-hover-primary mb-5">
+  <div class="card-body">
+    <h4 class="card-title mb-4"> Détails du Match</h4>
+
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <strong> Équipe locale :</strong><br />
+        {{ match.equipeLocale.nom }}
+      </div>
+      <div class="col-md-4 mb-3">
+        <strong> Équipe visiteur :</strong><br />
+        {{ match.equipeVisiteur.nom }}
+      </div>
+      <div class="col-md-4 mb-3">
+        <strong> Lieu :</strong><br />
+        {{ match.matchLocation === "HOME" ? "À domicile" : "À l'extérieur" }}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Vidéo en plein écran -->
+  <div class="mb-5">
+    <h3 class="mb-3"> Stream en direct</h3>
+    <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
+      <video
+        #videoPlayer
+        controls
+        autoplay
+        muted
+        playsinline
+        crossorigin="anonymous"
+        style="width: 100%; height: 100%; background: #000;"
+      ></video>
+    </div>
+  </div>
+
+  <!-- Superset Dashboard -->
+  <div>
+    <h3 class="mb-3"> Tableau de bord Superset</h3>
+    <div
+      id="dashboard-container"
+      class="rounded shadow-sm"
+      style="width: 100%; height: 600px; border: 1px solid #ccc;"
+    ></div>
+
+    <div class="text-end mt-3">
+      <button class="btn btn-outline-primary">
+        <i class="bi bi-play-circle me-1"></i> Démarrer le traitement
+      </button>
+    </div>
+  </div>
+</section>

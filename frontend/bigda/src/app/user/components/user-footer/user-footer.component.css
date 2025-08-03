@@ -1,0 +1,5 @@
+.contact-info i {
+  color: white !important;
+  fill: white !important;
+  filter: brightness(100);
+}

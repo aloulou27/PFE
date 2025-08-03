@@ -1,0 +1,545 @@
+<body>
+  <!-- Page wrapper for sticky footer -->
+  <!-- Wraps everything except footer to push footer to the bottom of the page if there is little content -->
+  <main class="page-wrapper">
+    <!-- Hero slider + BG parallax -->
+    <!-- Hero slider + BG parallax -->
+    <section
+      class="jarallax bg-dark py-xxl-5"
+      data-jarallax
+      data-speed="0.4"
+      data-bs-theme="dark"
+    >
+      <span
+        class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-dark-translucent"
+      ></span>
+      <div
+        class="jarallax-img"
+        style="
+          background-image: url('assets/img/vitrine/ChatGPT_Entreprise2.jpeg');
+        "
+      ></div>
+      <div
+        class="position-relative text-center zindex-5 overflow-hidden pt-4 py-md-5"
+      >
+        <!-- Slider controls (Prev / Next) -->
+        <button
+          type="button"
+          id="hero-prev"
+          class="btn btn-xl bg-transparent position-absolute top-50 start-0 translate-middle-y d-none d-md-inline-flex ms-n3 ms-lg-2"
+          aria-label="Previous"
+        >
+          <i class="bx bx-chevron-left fs-1"></i>
+        </button>
+        <button
+          type="button"
+          id="hero-next"
+          class="btn btn-xl bg-transparent position-absolute top-50 end-0 translate-middle-y d-none d-md-inline-flex me-n3 me-lg-2"
+          aria-label="Next"
+        >
+          <i class="bx bx-chevron-right fs-1"></i>
+        </button>
+
+        <!-- Slider -->
+        <div class="container text-center py-xl-5">
+          <div class="row justify-content-center pt-lg-5">
+            <div class="col-xl-8 col-lg-9 col-md-10 col-11">
+              <div class="swiper pt-5 pb-4 py-md-5">
+                <div class="swiper-wrapper">
+                  <!-- Slide 1 -->
+                  <div class="swiper-slide">
+                    <h2 class="display-2">
+                      {{ "Exploitez la puissance du Big Data" | translate }}
+                    </h2>
+                    <p class="fs-xl text-light pb-2 mb-lg-5">
+                      {{
+                        "Transformez vos données en opportunités avec nos solutions analytiques avancées."
+                          | translate
+                      }}
+                    </p>
+                    <a
+                      routerLink="/services"
+                      routerLinkActive="active"
+                      class="btn btn-primary"
+                    >
+                      {{ "Découvrir nos services" | translate }}
+                    </a>
+                  </div>
+
+                  <!-- Slide 2 -->
+                  <!-- <div class="swiper-slide">
+                    <h2 class="display-2">
+                      {{
+                        "Analyse en temps réel pour une prise de décision rapide"
+                          | translate
+                      }}
+                    </h2>
+                    <p class="fs-xl text-light pb-2 mb-lg-5">
+                      {{
+                        "Nos outils intelligents vous fournissent des statistiques précises en temps réel."
+                          | translate
+                      }}
+                    </p>
+                    <a
+                      routerLink="/Tarifs"
+                      routerLinkActive="active"
+                      class="btn btn-primary"
+                    >
+                      {{ "En savoir plus" | translate }}
+                    </a>
+                  </div> -->
+
+                  <!-- Slide 3 -->
+                  <div class="swiper-slide">
+                    <h2 class="display-2">
+                      {{
+                        "Optimisez les performances de votre entreprise"
+                          | translate
+                      }}
+                    </h2>
+                    <p class="fs-xl text-light pb-2 mb-lg-5">
+                      {{
+                        "Bénéficiez de nos solutions de consulting pour améliorer votre efficacité et votre croissance."
+                          | translate
+                      }}
+                    </p>
+                    <a routerLink="/contact" class="btn btn-primary">
+                      {{ "Contactez-nous" | translate }}
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Pagination (bullets) -->
+                <div
+                  class="swiper-pagination position-relative d-md-none pt-2 mt-5"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media + Case Studies -->
+      <div
+        class="container d-flex flex-column flex-sm-row align-items-center justify-content-between position-relative zindex-5 pb-5"
+      >
+        <!-- <div class="d-flex mb-4 mb-sm-0">
+          <a
+            href="#"
+            class="btn btn-secondary btn-icon rounded-circle me-2"
+            aria-label="LinkedIn"
+          >
+            <i class="bx bxl-linkedin"></i>
+          </a>
+          <a
+            href="#"
+            class="btn btn-secondary btn-icon rounded-circle me-2"
+            aria-label="Facebook"
+          >
+            <i class="bx bxl-facebook"></i>
+          </a>
+          <a
+            href="#"
+            class="btn btn-secondary btn-icon rounded-circle me-2"
+            aria-label="Twitter"
+          >
+            <i class="bx bxl-twitter"></i>
+          </a>
+          <a
+            href="#"
+            class="btn btn-secondary btn-icon rounded-circle me-2"
+            aria-label="YouTube"
+          >
+            <i class="bx bxl-youtube"></i>
+          </a>
+        </div> -->
+        <!-- <a href="#" class="nav-link px-0">
+            Our case studies
+            <i class="bx bx-right-arrow-circle fs-4 ms-2"></i>
+          </a> -->
+      </div>
+    </section>
+
+    <!-- Swiper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Jarallax.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jarallax/1.12.8/jarallax.min.js"></script>
+
+    <!-- JavaScript to initialize Swiper and Jarallax -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Activer Jarallax
+        jarallax(document.querySelectorAll(".jarallax"), {
+          speed: 0.4,
+        });
+
+        // Activer Swiper
+        new Swiper(".swiper", {
+          effect: "fade",
+          speed: 500,
+          autoplay: {
+            delay: 5500,
+            disableOnInteraction: false,
+          },
+          pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+          },
+          navigation: {
+            prevEl: "#hero-prev",
+            nextEl: "#hero-next",
+          },
+        });
+      });
+    </script>
+
+    <!-- À propos -->
+    <section class="container pt-5 mt-2 mt-md-4 mt-lg-5">
+      <div class="row pt-xl-3">
+        <div class="col-md-5 text-center text-md-start pb-5">
+          <h1 class="mb-4">
+            {{ "Expert en Big Data et Analytics" | translate }}
+          </h1>
+          <p class="fs-lg pb-lg-3 mb-4">
+            {{
+              "Big Data and Analytics est une entreprise de conseil spécialisée dans les solutions de Big Data et d'analytique. Notre mission est d'aider les entreprises à exploiter la puissance des données pour innover, optimiser leur prise de décision et assurer une croissance durable. Grâce à notre expertise et à nos services de conseil complets, nous permettons aux organisations de libérer tout le potentiel de leurs actifs de données."
+                | translate
+            }}
+          </p>
+          <a
+            routerLink="/aboutus"
+            routerLinkActive="active"
+            class="btn btn-primary shadow-primary btn-lg"
+          >
+            {{ "En savoir plus" | translate }}
+          </a>
+        </div>
+        <div
+          class="col-xl-6 col-md-7 offset-xl-1 pb-4 pb-sm-3 pb-lg-0 mb-4 mb-sm-5 mb-lg-0"
+        >
+          <img
+            src="assets/img/vitrine/Entreprise3.png"
+            class="rounded-3 shadow-sm"
+            alt="Image"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="bg-secondary pb-md-2 pb-lg-5">
+      <div
+        class="d-none d-lg-block"
+        style="margin-top: -60px; padding-top: 60px"
+      ></div>
+      <div class="container pb-4 pt-5">
+        <h2 class="h1 text-center text-md-start mb-lg-4 pt-1 pt-md-4">
+          {{ "Nos Services" | translate }}
+        </h2>
+        <div class="row align-items-center pb-5 mb-lg-2">
+          <div class="col-md-8 text-center text-md-start">
+            <p class="fs-lg text-muted mb-md-0">
+              {{
+                "Chez Big Data and Analytics, nous aidons nos clients à tirer le meilleur parti de leurs données grâce à une expertise complète en Big Data et analyse avancée. Nous intervenons sur toute la chaîne de valeur, de la stratégie à l’industrialisation des usages data et IA. Notre approche, fondée sur la co-construction, une expertise sectorielle solide, et des solutions sur mesure, permet une prise de décision plus rapide, durable et parfaitement alignée avec vos enjeux business."
+                  | translate
+              }}
+            </p>
+          </div>
+          <div
+            class="col-md-4 d-flex justify-content-center justify-content-md-end"
+          >
+            <a [routerLink]="['/services']" class="btn btn-outline-primary btn-lg">
+              {{ "Voir tous les services" | translate }}
+            </a>
+          </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2">
+          <div class="col py-4 my-2 my-sm-3">
+            <a
+            [routerLink]="['/services']"
+              class="card card-hover h-100 border-0 shadow-sm text-decoration-none pt-5 px-sm-3 px-md-0 px-lg-3 pb-sm-3 pb-md-0 pb-lg-3 me-xl-2"
+            >
+              <div class="card-body pt-3">
+                <div
+                  class="d-inline-block bg-primary shadow-primary rounded-3 position-absolute top-0 translate-middle-y p-3"
+                >
+                  <img
+                    src="assets/img/services/icons/Strategy_Data_Governance.svg"
+                    class="d-block m-1"
+                    width="40"
+                    alt="Icon"
+                  />
+                </div>
+                <h2 class="h4 d-inline-flex align-items-center">
+                  {{ "Stratégie Data & Gouvernance" | translate }}
+                  <i
+                    class="bx bx-right-arrow-circle text-primary fs-3 ms-2"
+                  ></i>
+                </h2>
+                <p class="fs-sm text-body mb-0">
+                  {{
+                    "Concevez une feuille de route data alignée avec vos objectifs. Nous vous aidons à structurer une stratégie claire, à identifier les leviers de valeur et à piloter durablement votre transformation data."
+                      | translate
+                  }}
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col py-4 my-2 my-sm-3">
+            <a
+            [routerLink]="['/services']"
+              class="card card-hover h-100 border-0 shadow-sm text-decoration-none pt-5 px-sm-3 px-md-0 px-lg-3 pb-sm-3 pb-md-0 pb-lg-3 ms-xl-2"
+            >
+              <div class="card-body pt-3">
+                <div
+                  class="d-inline-block bg-primary shadow-primary rounded-3 position-absolute top-0 translate-middle-y p-3"
+                >
+                  <img
+                    src="assets/img/services/icons/Infrastructures_Pipelines_Data.svg"
+                    class="d-block m-1"
+                    width="40"
+                    alt="Icon"
+                  />
+                </div>
+                <h2 class="h4 d-inline-flex align-items-center">
+                  {{ "Infrastructures & Pipelines de Données" | translate }}
+                  <i
+                    class="bx bx-right-arrow-circle text-primary fs-3 ms-2"
+                  ></i>
+                </h2>
+                <p class="fs-sm text-body mb-0">
+                  {{
+                    "Mettez en place des architectures évolutives et des pipelines fiables pour collecter, transformer et fiabiliser vos données à grande échelle."
+                      | translate
+                  }}
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col py-4 my-2 my-sm-3">
+            <a
+            [routerLink]="['/services']"
+              class="card card-hover h-100 border-0 shadow-sm text-decoration-none pt-5 px-sm-3 px-md-0 px-lg-3 pb-sm-3 pb-md-0 pb-lg-3 ms-xl-2"
+            >
+              <div class="card-body pt-3">
+                <div
+                  class="d-inline-block bg-primary shadow-primary rounded-3 position-absolute top-0 translate-middle-y p-3"
+                >
+                  <img
+                    src="assets/img/services/icons/Business_Intelligence_Visualisation.svg"
+                    class="d-block m-1"
+                    width="40"
+                    alt="Icon"
+                  />
+                </div>
+                <h2 class="h4 d-inline-flex align-items-center">
+                  {{ "Business Intelligence & Visualisation" | translate }}
+                  <i
+                    class="bx bx-right-arrow-circle text-primary fs-3 ms-2"
+                  ></i>
+                </h2>
+                <p class="fs-sm text-body mb-0">
+                  {{
+                    "Créez des tableaux de bord interactifs et des rapports intelligents pour mieux comprendre vos activités et faciliter la prise de décision."
+                      | translate
+                  }}
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <div class="col py-4 my-2 my-sm-3">
+            <a
+            [routerLink]="['/services']"
+              class="card card-hover h-100 border-0 shadow-sm text-decoration-none pt-5 px-sm-3 px-md-0 px-lg-3 pb-sm-3 pb-md-0 pb-lg-3 ms-xl-2"
+            >
+              <div class="card-body pt-3">
+                <div
+                  class="d-inline-block bg-primary shadow-primary rounded-3 position-absolute top-0 translate-middle-y p-3"
+                >
+                  <img
+                    src="assets/img/services/icons/Analyse_Avancee_Modélisation_Predictive.svg"
+                    class="d-block m-1"
+                    width="40"
+                    alt="Icon"
+                  />
+                </div>
+                <h2 class="h4 d-inline-flex align-items-center">
+                  {{
+                    "Analyse Avancée & Modélisation Prédictive" | translate
+                  }}
+                  <i
+                    class="bx bx-right-arrow-circle text-primary fs-3 ms-2"
+                  ></i>
+                </h2>
+                <p class="fs-sm text-body mb-0">
+                  {{
+                    "Utilisez des algorithmes puissants pour détecter des tendances, anticiper les évolutions et optimiser vos performances grâce à la donnée."
+                      | translate
+                  }}
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Tests et assurance qualité -->
+          <div class="col py-4 my-2 my-sm-3">
+            <a
+            [routerLink]="['/services']"
+              class="card card-hover h-100 border-0 shadow-sm text-decoration-none pt-5 px-sm-3 px-md-0 px-lg-3 pb-sm-3 pb-md-0 pb-lg-3 ms-xl-2"
+            >
+              <div class="card-body pt-3">
+                <div
+                  class="d-inline-block bg-primary shadow-primary rounded-3 position-absolute top-0 translate-middle-y p-3"
+                >
+                  <img
+                    src="assets/img/services/icons/Intelligence_Artificielle_Automatisation.svg"
+                    class="d-block m-1"
+                    width="40"
+                    alt="Icon"
+                  />
+                </div>
+                <h2 class="h4 d-inline-flex align-items-center">
+                  {{ "Intelligence Artificielle & Automatisation" | translate }}
+                  <i
+                    class="bx bx-right-arrow-circle text-primary fs-3 ms-2"
+                  ></i>
+                </h2>
+                <p class="fs-sm text-body mb-0">
+                  {{
+                    "Automatisez vos processus métier avec des solutions d’IA sur mesure, pour générer des gains de performance et un avantage concurrentiel durable."
+                      | translate
+                  }}
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Gestion de projet -->
+          <div class="col py-4 my-2 my-sm-3">
+            <a
+            [routerLink]="['/services']"
+              class="card card-hover h-100 border-0 shadow-sm text-decoration-none pt-5 px-sm-3 px-md-0 px-lg-3 pb-sm-3 pb-md-0 pb-lg-3 ms-xl-2"
+            >
+              <div class="card-body pt-3">
+                <div
+                  class="d-inline-block bg-primary shadow-primary rounded-3 position-absolute top-0 translate-middle-y p-3"
+                >
+                  <img
+                    src="assets/img/services/icons/Solutions_Personnalisees_Accompagnement_Projet.svg"
+                    class="d-block m-1"
+                    width="40"
+                    alt="Icon"
+                  />
+                </div>
+                <h2 class="h4 d-inline-flex align-items-center">
+                  {{ "Solutions Personnalisées & Accompagnement Projet" | translate }}
+                  <i
+                    class="bx bx-right-arrow-circle text-primary fs-3 ms-2"
+                  ></i>
+                </h2>
+                <p class="fs-sm text-body mb-0">
+                  {{
+                    "Nous développons des logiciels sur mesure et vous accompagnons de bout en bout dans vos projets, avec une gestion rigoureuse et des livrables concrets à chaque étape."
+                      | translate
+                  }}
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <!-- Fonctionnalités -->
+    <section class="container py-5 my-2 my-md-4 my-lg-5">
+      <h2 class="h1 text-center pt-1 pt-xl-2 mb-4">
+        {{ "Pourquoi nous choisir ?" | translate }}
+      </h2>
+      <p class="fs-lg text-muted text-center pb-4 mb-2 mb-lg-3">
+        {{
+          "Chez Big Data and Analytics, nous comprenons que chaque entreprise a des besoins uniques. Notre approche sur mesure combine expertise sectorielle et solutions innovantes pour optimiser vos performances et maximiser vos résultats."
+            | translate
+        }}
+      </p>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 pb-xl-3">
+        <div class="col text-center border-end">
+          <div
+            class="card d-table border-0 rounded-circle shadow-sm p-3 mx-auto mb-4"
+          >
+            <img
+              src="assets/img/landing/software-agency-1/features/01.svg"
+              width="32"
+              alt="Icon"
+            />
+          </div>
+          <h3 class="h5 mb-2 mb-lg-0">
+            {{ "Expertise sectorielle approfondie" | translate }}
+          </h3>
+        </div>
+        <div class="col text-center border-end">
+          <div
+            class="card d-table border-0 rounded-circle shadow-sm p-3 mx-auto mb-4"
+          >
+            <img
+              src="assets/img/landing/software-agency-1/features/02.svg"
+              width="32"
+              alt="Icon"
+            />
+          </div>
+          <h3 class="h5 mb-2 mb-lg-0">
+            {{ "Solutions sur mesure" | translate }}
+          </h3>
+        </div>
+        <div class="col text-center border-end">
+          <div
+            class="card d-table border-0 rounded-circle shadow-sm p-3 mx-auto mb-4"
+          >
+            <img
+              src="assets/img/landing/software-agency-1/features/03.svg"
+              width="32"
+              alt="Icon"
+            />
+          </div>
+          <h3 class="h5 mb-2 mb-lg-0">
+            {{ "Approche basée sur les données" | translate }}
+          </h3>
+        </div>
+        <div class="col text-center">
+          <div
+            class="card d-table border-0 rounded-circle shadow-sm p-3 mx-auto mb-4"
+          >
+            <img
+              src="assets/img/landing/software-agency-1/features/04.svg"
+              width="32"
+              alt="Icon"
+            />
+          </div>
+          <h3 class="h5 mb-2 mb-lg-0">
+            {{ "Accompagnement à chaque étape" | translate }}
+          </h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <!-- <section class="position-relative bg-dark py-5">
+  <span class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(255, 255, 255, 0.05)"></span>
+  <div class="container position-relative zindex-5 text-center my-xl-3 py-1 py-md-4 py-lg-5">
+    <p class="lead text-light opacity-70 mb-3">
+      {{ "Rejoignez-nous dès aujourd'hui" | translate }}
+    </p>
+    <h2 class="h1 text-light pb-3 pb-lg-0 mb-lg-5">
+      {{ "Inscrivez-vous sur notre site et commencez à profiter de nos services" | translate }}
+    </h2>
+    <a routerLink="/signin" class="btn btn-primary shadow-primary btn-lg">
+      {{ "S'inscrire maintenant" | translate }}
+    </a>
+  </div>
+</section> -->
+  </main>
+</body>

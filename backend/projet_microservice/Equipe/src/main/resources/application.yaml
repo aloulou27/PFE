@@ -1,0 +1,36 @@
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+
+
+spring:
+  application:
+    name: Equipe
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8089
+
+  # Configuration de Jackson pour résoudre les problèmes de profondeur JSON (optionnel)
+  jackson:
+    serialization:
+      fail-on-empty-beans: false  # Ignore les erreurs sur les beans vides
+    deserialization:
+      fail-on-unknown-properties: false  # Ignore les propriétés inconnues
+
+logging:
+  file:
+    path: C:/Users/HP/Desktop/Autisme/logs
+
+file:
+  upload-dir: uploads/equipes

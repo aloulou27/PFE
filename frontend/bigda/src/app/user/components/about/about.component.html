@@ -1,0 +1,291 @@
+<main class="page-wrapper">
+  <!-- Hero image -->
+  <div class="jarallax d-none d-md-block" data-jarallax data-speed="0.35">
+    <span
+      class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-primary-translucent"
+    ></span>
+    <div
+      class="jarallax-img"
+      style="background-image: url(assets/img//vitrine/Entreprise4.jpg)"
+    ></div>
+    <div class="d-none d-xxl-block" style="height: 700px"></div>
+    <div class="d-none d-md-block d-xxl-none" style="height: 550px"></div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <nav class="container py-4 mb-2 my-lg-3" aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item">
+        <a href="index.html"
+          ><i class="bx bx-home-alt fs-lg me-1"></i
+          >{{ "Accueil" | translate }}</a
+        >
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        {{ "À propos" | translate }}
+      </li>
+    </ol>
+  </nav>
+
+  <!-- About company -->
+  <section class="container pb-5 mb-md-2 mb-lg-4">
+    <h1 class="border-bottom pb-4">{{ "Qui sommes-nous" | translate }}</h1>
+    <div class="row pt-2 pt-md-3">
+      <div class="col-md-6">
+        <p class="fs-lg pe-lg-4 mb-1 mb-lg-4">
+          {{
+            "Chez Big Data & Analytics, nous sommes partis d’un constat simple :"
+              | translate
+          }}
+        </p>
+        <p class="fs-lg pe-lg-4 mb-1 mb-lg-4">
+          {{
+            "Les données sont partout, mais les décisions claires sont rares."
+              | translate
+          }}
+        </p>
+      </div>
+      <div class="col-md-6">
+        <p class="fs-lg ps-lg-4 mb-1 mb-lg-4">
+          {{
+            "Depuis 2020, nous aidons les organisations à franchir ce fossé."
+              | translate
+          }}
+        </p>
+        <p class="fs-lg ps-lg-4 mb-1 mb-lg-4">
+          {{
+            "Trop souvent, la donnée devient une contrainte technique, incomprise des équipes métier et lente à produire des résultats concrets."
+              | translate
+          }}
+        </p>
+        <p class="fs-lg ps-lg-4 mb-1 mb-lg-4">
+          {{
+            "Notre mission ? Rendre vos données utiles, visibles et exploitables dès maintenant."
+              | translate
+          }}
+        </p>
+        <p class="fs-lg ps-lg-4 mb-1 mb-lg-4">
+          {{
+            "Grâce à une approche sur mesure, nous maîtrisons les 7 V du Big Data – Volume, Vitesse, Variété, Véracité, Valeur, Variabilité et Visualisation – pour en faire de véritables outils décisionnels puissants."
+              | translate
+          }}
+        </p>
+        <p class="fs-lg ps-lg-4 mb-1 mb-lg-4">
+          {{
+            "Et parce que l’avenir appartient à ceux qui anticipent, nous intégrons l’Intelligence Artificielle au cœur de nos solutions, pour vous aider à mieux comprendre, prédire… et agir plus vite."
+              | translate
+          }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands (Carousel) -->
+  <section class="container pb-3 pb-lg-5 mb-3 mb-xl-4 text-center">
+    <h2 class="text-center pb-md-2">{{ "Nos clients" | translate }}</h2>
+
+    <!-- ✅ Centrage activé -->
+    <div class="swiper d-flex justify-content-center" id="brands-swiper">
+      <div class="swiper-wrapper justify-content-center">
+
+        <!-- Alten -->
+        <div class="swiper-slide py-3">
+          <a
+            href="https://www.alten.com/"
+            target="_blank"
+            rel="noopener"
+            class="card card-body card-hover px-2 mx-2"
+          >
+            <img
+              src="assets/img/brands/Alten-logo.png"
+              class="d-block mx-auto my-2"
+              width="154"
+              alt="Alten"
+            />
+          </a>
+        </div>
+
+        <!-- Orange -->
+        <div class="swiper-slide py-3">
+          <a
+            href="https://www.orange.com/"
+            target="_blank"
+            rel="noopener"
+            class="card card-body card-hover px-2 mx-2"
+          >
+            <img
+              src="assets/img/brands/orange-logo-png_seeklogo-168289-removebg-preview.png"
+              class="d-block mx-auto my-2"
+              width="154"
+              alt="Orange"
+            />
+          </a>
+        </div>
+
+        <!-- Transdev -->
+        <div class="swiper-slide py-3">
+          <a
+            href="https://www.transdev.com/"
+            target="_blank"
+            rel="noopener"
+            class="card card-body card-hover px-2 mx-2"
+          >
+            <img
+              src="assets/img/brands/transdev-removebg-preview.png"
+              class="d-block mx-auto my-2"
+              width="154"
+              alt="Transdev"
+            />
+          </a>
+        </div>
+      </div>
+
+      <!-- Pagination (bullets) -->
+      <div class="swiper-pagination position-relative pt-2 mt-4"></div>
+    </div>
+  </section>
+
+
+  <!-- Contact form -->
+  <section class="container pb-5 mb-2 mb-md-4 mb-lg-5">
+    <div class="position-relative bg-secondary rounded-3 py-5 mb-2">
+      <div
+        class="row pb-2 py-md-3 py-lg-5 px-4 px-lg-0 position-relative zindex-3"
+      >
+        <div class="col-xl-3 col-lg-4 col-md-5 offset-lg-1">
+          <p class="lead mb-2 mb-md-3">
+            {{ "Prêt à vous lancer ?" | translate }}
+          </p>
+          <h2 class="h1 pb-3">
+            {{ "N’hésitez pas à nous contacter" | translate }}
+          </h2>
+        </div>
+        <form
+          class="col-lg-6 col-md-7 offset-xl-1 needs-validation"
+          novalidate
+          (ngSubmit)="envoyerMessage()"
+        >
+          <div class="row">
+            <div class="col-sm-6 mb-4">
+              <label for="name" class="form-label fs-base">{{
+                "Nom complet" | translate
+              }}</label>
+              <input
+                type="text"
+                id="name"
+                class="form-control form-control-lg"
+                [(ngModel)]="formData.nom"
+                name="nom"
+                required
+              />
+              <div class="invalid-feedback">
+                {{ "Veuillez entrer votre nom complet !" | translate }}
+              </div>
+            </div>
+            <div class="col-sm-6 mb-4">
+              <label for="email" class="form-label fs-base">{{
+                "Email " | translate
+              }}</label>
+              <input
+                type="email"
+                id="email"
+                class="form-control form-control-lg"
+                [(ngModel)]="formData.email"
+                name="email"
+                required
+              />
+              <div class="invalid-feedback">
+                {{ "Veuillez fournir une adresse e-mail valide !" | translate }}
+              </div>
+            </div>
+            <div class="col-sm-6 mb-4">
+              <label for="objet" class="form-label fs-base">{{
+                "Objet" | translate
+              }}</label>
+              <input
+                type="text"
+                id="objet"
+                class="form-control form-control-lg"
+                [(ngModel)]="formData.objet"
+                name="objet"
+                required
+              />
+              <div class="invalid-feedback">
+                {{ "Veuillez entrer un objet !" | translate }}
+              </div>
+            </div>
+            <div class="col-sm-6 mb-4">
+              <label for="telephone" class="form-label fs-base">{{
+                "Téléphone" | translate
+              }}</label>
+              <input
+                type="text"
+                id="telephone"
+                class="form-control form-control-lg"
+                [(ngModel)]="formData.telephone"
+                name="telephone"
+                required
+              />
+              <div class="invalid-feedback">
+                {{ "Veuillez entrer votre numéro de téléphone !" | translate }}
+              </div>
+            </div>
+            <div class="col-12 pb-2 mb-4">
+              <label for="message" class="form-label fs-base">{{
+                "Message" | translate
+              }}</label>
+              <textarea
+                id="message"
+                class="form-control form-control-lg"
+                rows="4"
+                [(ngModel)]="formData.message"
+                name="message"
+                required
+              ></textarea>
+              <div class="invalid-feedback">
+                {{ "Veuillez entrer votre message !" | translate }}
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary shadow-primary btn-lg">
+            {{ "Envoyer la demande" | translate }}
+          </button>
+
+          <!-- ✅ Messages -->
+          <div *ngIf="success" class="text-success mt-3">
+            {{ "✔ Message envoyé avec succès." | translate }}
+          </div>
+          <div *ngIf="error" class="text-danger mt-3">
+            {{ "❌ Erreur lors de l'envoi du message." | translate }}
+          </div>
+        </form>
+      </div>
+
+      <!-- Motif -->
+      <div class="position-absolute end-0 bottom-0 text-primary">
+        <svg
+          width="416"
+          height="444"
+          viewBox="0 0 416 444"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            opacity="0.08"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M240.875 615.746C389.471 695.311 562.783 640.474 631.69 504.818C700.597 369.163 645.201 191.864 496.604 112.299C348.007 32.7335 174.696 87.5709 105.789 223.227C36.8815 358.882 92.278 536.18 240.875 615.746ZM208.043 680.381C388.035 776.757 605.894 713.247 694.644 538.527C783.394 363.807 709.428 144.04 529.436 47.6636C349.443 -48.7125 131.584 14.7978 42.8343 189.518C-45.916 364.238 28.0504 584.005 208.043 680.381Z"
+            fill="currentColor"
+          />
+          <path
+            opacity="0.08"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M262.68 572.818C382.909 637.194 526.686 594.13 584.805 479.713C642.924 365.295 595.028 219.601 474.799 155.224C354.57 90.8479 210.793 133.912 152.674 248.33C94.5545 362.747 142.45 508.442 262.68 572.818ZM253.924 590.054C382.526 658.913 538.182 613.536 601.593 488.702C665.004 363.867 612.156 206.847 483.554 137.988C354.953 69.129 199.296 114.506 135.886 239.341C72.4752 364.175 125.323 521.195 253.924 590.054Z"
+            fill="currentColor"
+          />
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>

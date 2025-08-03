@@ -1,0 +1,42 @@
+.equipe-card {
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.equipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.logo-img {
+  max-height: 100px;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.img-maillot {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 5px;
+  background-color: #f8f9fa;
+}
+
+/* Animation fade-in */
+.animate-fade {
+  animation: fadeInUp 0.6s ease both;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

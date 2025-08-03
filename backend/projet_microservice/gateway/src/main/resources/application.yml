@@ -1,0 +1,70 @@
+server:
+  port: 8222
+
+spring:
+  application:
+    name: gateway
+
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+
+      # Commenter ou supprimer cette partie CORS pour éviter doublons/conflicts
+      # globalcors:
+      #   corsConfigurations:
+      #     '[/**]':
+      #       allowedOrigins:
+      #         - "${FRONTEND_URL:http://localhost:4200}"
+      #       allowedMethods:
+      #         - GET
+      #         - POST
+      #         - PUT
+      #         - DELETE
+      #         - OPTIONS
+      #       allowedHeaders:
+      #         - "*"
+      #       allowCredentials: true
+
+      routes:
+        - id: equipe
+          uri: http://equipe-service:8089
+          predicates:
+            - Path=/equipe/**
+          filters:
+            - StripPrefix=1
+
+        - id: user
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/user/**
+          filters:
+            - StripPrefix=1
+
+        - id: user-images
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/user/public/**
+          filters:
+            - StripPrefix=1
+            - RewritePath=/public/(?<remaining>.*), /auth/public/${remaining}
+
+        - id: abonnement
+          uri: http://abonnement-service:8084
+          predicates:
+            - Path=/abonnement/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/

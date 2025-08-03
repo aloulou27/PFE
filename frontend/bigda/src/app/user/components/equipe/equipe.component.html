@@ -1,0 +1,321 @@
+<!-- Équipes Section -->
+<section class="container pt-5">
+  <div class="row">
+    <aside class="col-lg-3 col-md-4 border-end pb-5 mt-n5">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+
+    <div class="col-md-8 offset-lg-1 pb-5 mb-lg-2 pt-md-5 mt-n3 mt-md-0">
+
+      <h1 class="h2 mb-0">Nos équipes</h1>
+
+      <div class="ps-md-3 ps-lg-0 mt-md-2 pt-md-4 pb-md-2">
+        <div class="col-md-8 offset-lg-1 pt-md-5">
+          <form
+            (ngSubmit)="onSubmit()"
+            enctype="multipart/form-data"
+            class="p-4 bg-body rounded-4 shadow-lg border"
+          >
+            <h2 class="h3 mb-4 text-center text-dark">Créer une Équipe</h2>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="nom" class="form-label fw-medium"
+                  >Nom de l'équipe</label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="nom"
+                  [(ngModel)]="nom"
+                  name="nom"
+                  placeholder="Ex: Les Phénix"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="categorie" class="form-label fw-medium"
+                  >Catégorie</label
+                >
+                <select
+                  class="form-select form-select-lg"
+                  id="categorie"
+                  [(ngModel)]="categorie"
+                  name="categorie"
+                  required
+                >
+                  <option value="" disabled selected>
+                    Sélectionner une catégorie
+                  </option>
+                  <option value="Senior">Senior</option>
+                  <option value="Junior">Junior</option>
+                  <option value="Cadet A">Cadet A</option>
+                  <option value="Cadet B">Cadet B</option>
+                  <option value="Minime">Minime</option>
+                  <option value="Autre">Autre...</option>
+                </select>
+              </div>
+
+              <!-- Champ de saisie libre si "Autre" est sélectionné -->
+              <div class="col-md-6" *ngIf="categorie === 'Autre'">
+                <label for="categorieAutre" class="form-label fw-medium"
+                  >Autre catégorie</label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="categorieAutre"
+                  [(ngModel)]="categorieAutre"
+                  name="categorieAutre"
+                  placeholder="Saisir une autre catégorie"
+                  required
+                  (input)="categorie = categorieAutre"
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="dateCreation" class="form-label fw-medium"
+                  >Date de création</label
+                >
+                <input
+                  type="date"
+                  class="form-control form-control-lg"
+                  id="dateCreation"
+                  [(ngModel)]="dateCreation"
+                  name="dateCreation"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="logo" class="form-label fw-medium">Logo</label>
+                <input
+                  type="file"
+                  class="form-control form-control-lg"
+                  id="logo"
+                  (change)="onFileChange($event, 'logo')"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="maillotDomicile" class="form-label fw-medium"
+                  >Maillot Domicile</label
+                >
+                <input
+                  type="file"
+                  class="form-control form-control-lg"
+                  id="maillotDomicile"
+                  (change)="onFileChange($event, 'maillotDomicile')"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="maillotExterieur" class="form-label fw-medium"
+                  >Maillot Extérieur</label
+                >
+                <input
+                  type="file"
+                  class="form-control form-control-lg"
+                  id="maillotExterieur"
+                  (change)="onFileChange($event, 'maillotExterieur')"
+                  required
+                />
+              </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-plus-circle me-2"></i> Créer l'équipe
+            </button>
+          </form>
+        </div>
+        <div
+          class="d-flex align-items-center justify-content-between pt-xl-1 mb-4 pb-3"
+        >
+        </div>
+
+
+
+        <!-- ✅ Message de succès -->
+        <div
+          *ngIf="successMessage"
+          class="alert d-flex alert-success align-items-center fw-medium mb-4"
+          role="alert"
+        >
+          <i class="bx bx-check-circle lead me-3 fs-4"></i>
+          <div>{{ successMessage }}</div>
+        </div>
+
+        <!-- ✅ Cartes -->
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+          <div class="col" *ngFor="let equipe of equipes">
+            <div class="card h-100 shadow border-0 equipe-card animate-fade">
+              <div class="card-header bg-white border-bottom-0 text-center">
+                <img
+                  [src]="getFullLogoUrl(equipe.logoUrl)"
+                  (error)="onImageError($event)"
+                  class="img-fluid logo-img"
+                  alt="Logo"
+                />
+              </div>
+              <div class="card-body text-center">
+                <h5 class="card-title">{{ equipe.nom }}</h5>
+                <p class="card-text mb-1">
+                  <strong>Date:</strong><br />{{
+                    equipe.dateCreation | date : "d MMMM y"
+                  }}
+                </p>
+                <p class="card-text">
+                  <strong>Catégorie:</strong> {{ equipe.categorie }}
+                </p>
+                <div
+                  class="d-flex justify-content-around align-items-center mt-3"
+                >
+                  <img
+                    [src]="getFullLogoUrl(equipe.maillotDomicileUrl)"
+                    (error)="onImageError($event)"
+                    class="img-maillot"
+                    alt="Maillot Domicile"
+                  />
+                  <img
+                    [src]="getFullLogoUrl(equipe.maillotExterieurUrl)"
+                    (error)="onImageError($event)"
+                    class="img-maillot"
+                    alt="Maillot Extérieur"
+                  />
+                </div>
+              </div>
+              <div class="card-footer bg-white border-top-0 text-center">
+                <button
+                  class="btn btn-outline-danger btn-sm me-2"
+                  (click)="confirmDelete(equipe.id, equipe.nom)"
+                >
+                  <i class="bi bi-trash3"></i> Supprimer
+                </button>
+                <button
+                  class="btn btn-outline-primary btn-sm"
+                  (click)="openUpdateModal(equipe)"
+                >
+                  <i class="bi bi-pencil-square"></i> Modifier
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ Aucun résultat -->
+        <div *ngIf="equipes.length === 0" class="text-muted mt-3">
+          <p>Aucune équipe trouvée pour cet utilisateur.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ Modal de mise à jour -->
+<!-- ✅ Modal de mise à jour (design compact dropdown-style) -->
+<div
+  class="modal fade"
+  id="updateEquipeModal"
+  tabindex="-1"
+  aria-labelledby="updateEquipeModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div
+      class="modal-content border-0 shadow rounded-4"
+      style="width: 22rem; margin: auto"
+    >
+      <div class="modal-body p-4">
+        <form (ngSubmit)="submitUpdate()" class="needs-validation" novalidate>
+          <h5 class="mb-4 fw-semibold text-center">
+            <i class="bi bi-pencil-square me-2"></i> Modifier l'équipe
+          </h5>
+
+          <div class="mb-3">
+            <label for="updateNom" class="form-label">Nom</label>
+            <input
+              id="updateNom"
+              type="text"
+              class="form-control"
+              [(ngModel)]="selectedEquipe.nom"
+              name="nom"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="updateCategorie" class="form-label">Catégorie</label>
+            <select
+              id="updateCategorie"
+              class="form-select"
+              [(ngModel)]="selectedEquipe.categorie"
+              name="categorie"
+              required
+            >
+              <option value="" disabled selected>
+                Sélectionner une catégorie
+              </option>
+              <option value="Senior">Senior</option>
+              <option value="Junior">Junior</option>
+              <option value="Cadet A">Cadet A</option>
+              <option value="Cadet B">Cadet B</option>
+              <option value="Minime">Minime</option>
+              <option value="Autre">Autre...</option>
+            </select>
+          </div>
+
+          <!-- Champ texte si "Autre" est choisi -->
+          <div class="mb-3" *ngIf="selectedEquipe.categorie === 'Autre'">
+            <label for="categorieAutreUpdate" class="form-label"
+              >Autre catégorie</label
+            >
+            <input
+              type="text"
+              id="categorieAutreUpdate"
+              class="form-control"
+              [(ngModel)]="categorieAutreUpdate"
+              name="categorieAutreUpdate"
+              (input)="selectedEquipe.categorie = categorieAutreUpdate"
+              placeholder="Saisir une catégorie"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="updateDate" class="form-label">Date de création</label>
+            <input
+              id="updateDate"
+              type="date"
+              class="form-control"
+              [(ngModel)]="selectedEquipe.dateCreation"
+              name="dateCreation"
+              required
+            />
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-check-circle me-1"></i> Enregistrer
+            </button>
+            <button
+              type="button"
+              class="btn btn-light border"
+              data-bs-dismiss="modal"
+            >
+              Annuler
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

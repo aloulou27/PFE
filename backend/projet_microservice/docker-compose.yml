@@ -1,0 +1,122 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.0
+    command: start-dev
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin@1234
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://ep-orange-base-a2vaskl8-pooler.eu-central-1.aws.neon.tech/keycloak?sslmode=require
+      KC_DB_USERNAME: neondb_owner
+      KC_DB_PASSWORD: npg_POEDxWFu2h9w
+    networks:
+      - local
+
+  auth-service:
+    build:
+      context: ./user
+      dockerfile: Dockerfile
+    container_name: user-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: default
+      APP_KEYCLOAK_SERVERURL: http://keycloak:8080
+      APP_KEYCLOAK_REALM: spring
+      APP_KEYCLOAK_ADMIN_CLIENTID: admin-cli
+      APP_KEYCLOAK_ADMIN_CLIENTSECRET: DMHfGAtidYdNzDxDklFnG9158TNuEahg
+      EUREKA_URL: http://eureka-server:8761/eureka
+    depends_on:
+      - keycloak
+    networks:
+      - local
+    volumes:
+      - ./uploads/users:/app/uploads/users
+
+  equipe-service:
+    build:
+      context: ./Equipe
+      dockerfile: Dockerfile
+    container_name: equipe-service
+    ports:
+      - "8089:8089"
+    environment:
+      DB_URL: jdbc:postgresql://ep-orange-base-a2vaskl8-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require
+      DB_USERNAME: neondb_owner
+      DB_PASSWORD: npg_POEDxWFu2h9w
+      EUREKA_URL: http://eureka-server:8761/eureka
+    depends_on:
+      - eureka-server
+    networks:
+      - local
+    volumes:
+      - ./uploads/equipes:/app/uploads/equipes
+
+
+  eureka-server:
+    build: ./discovery
+    ports:
+      - "8761:8761"
+    networks:
+      - local
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: gateway-service
+    ports:
+      - "8222:8222"
+    environment:
+      SPRING_PROFILES_ACTIVE: default
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CLOUD_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      FRONTEND_URL: http://localhost:4200
+    depends_on:
+      - eureka-server
+    networks:
+      - local
+
+
+  contact-service:
+    build:
+      context: ./contact
+      dockerfile: Dockerfile
+    container_name: contact-service
+    ports:
+      - "8083:8083"
+    environment:
+      DB_URL: jdbc:postgresql://ep-orange-base-a2vaskl8-pooler.eu-central-1.aws.neon.tech:5432/Contact?sslmode=require
+      DB_USERNAME: neondb_owner
+      DB_PASSWORD: npg_POEDxWFu2h9w
+      EUREKA_URL: http://eureka-server:8761/eureka
+      app_email: alimars471@gmail.com
+      app_email_pwd: xiyv ojsh qqsr dvsz
+    depends_on:
+      - eureka-server
+    networks:
+      - local
+  abonnement-service:
+    build:
+      context: ./abonnement
+      dockerfile: Dockerfile
+    container_name: abonnement-service
+    ports:
+      - "8084:8084"
+    environment:
+      DB_URL: jdbc:postgresql://ep-orange-base-a2vaskl8-pooler.eu-central-1.aws.neon.tech:5432/Abonnement?sslmode=require&channel_binding=require
+      DB_USERNAME: neondb_owner
+      DB_PASSWORD: npg_POEDxWFu2h9w
+      EUREKA_URL: http://eureka-server:8761/eureka
+    depends_on:
+      - eureka-server
+    networks:
+      - local
+
+
+networks:
+  local:
+    driver: bridge
